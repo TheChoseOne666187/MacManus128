@@ -1,23 +1,5 @@
-# KeyCraft Studio (CRUD Final Project)
+# CRUD Starter
 **CISW 128 — Talamantes**
-
-## Application Overview
-
-- **Application Name:** KeyCraft Studio
-- **Description:** A custom mechanical keyboard finder and build configurator where users can add keyboard models, specify or pick switch customizations, search/filter saved builds, customize both fields inline, and delete entries—backed by Netlify Functions and a PostgreSQL database.
-- **Additional Database Field:** `switch_type` (`TEXT NOT NULL DEFAULT 'Custom'`) added to the `items` table via `netlify/database/migrations/20261127000000_add-switch-type/migration.sql` to store each keyboard's switch and build customization.
-- **Features:**
-  - **Create:** Add a keyboard model (`title`) and switch/build customization (`switch_type`) with quick switch preset chips and autocomplete suggestions.
-  - **Read & Find:** View all saved keyboards with their switch specs and filter them live by keyboard model or switch type.
-  - **Update / Customize:** Edit both the keyboard name and switch customization inline inside each card.
-  - **Delete:** Remove saved keyboard records from the database with confirmation.
-  - **Validation:** Rejects empty keyboard names or switch customizations on both the frontend and backend.
-- **Netlify URL:** `https://your-site-name.netlify.app` *(Replace with your live Netlify URL after deploying.)*
-- **Known Issues:** None known. As noted in the starter specification, there is no user authentication, so anyone with access to the public URL can modify records.
-
----
-
-## Starter Project Reference
 
 A simple website that can **Create, Read, Update, and Delete (CRUD)** items saved in a real database.
 
