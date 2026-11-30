@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KeyCraft Studio — Keychron Q1 Pro Virtual Control</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="topo-stage">
+      <div id="topo-grid" class="topo-grid"></div>
+    </div>
+    <div class="topo-vignette"></div>
+  </div>
+
+  <!-- Fixed Translucent Top Bar (CL1 Pacing + Virtual Control Telemetry) -->
+  <header class="header">
+    <div class="nav-inner">
+      <a href="#hero-scroll" class="nav-brand">
+        <span class="brand-glyph" aria-hidden="true">KC</span>
+        <span class="brand-text">
+          <strong>KeyCraft</strong>
+          <small>STUDIO // Q1-OS</small>
+        </span>
+      </a>
+
+      <nav class="nav-pills" aria-label="Primary sections">
+        <a href="#hero-scroll" class="nav-link is-active" data-nav-target="hero-scroll">Overview</a>
+        <a href="#matrix" class="nav-link" data-nav-target="matrix">Matrix</a>
+        <a href="#workbench" class="nav-link" data-nav-target="workbench">Workbench</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="nav-telemetry" aria-live="polite">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span id="telemetry-mode">READY</span>
+          <span class="telemetry-sep">/</span>
+          <span id="telemetry-total">00</span>
+        </div>
+        <a href="#workbench" class="nav-cta">Open Workbench</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrapper">
+    <!-- SECTION 01: Sticky Scroll-Driven Hero (CL1 Transition + Keychron Q1 Pro) -->
+    <section id="hero-scroll" class="hero-scroll" data-section="hero-scroll" style="--hero-progress: 0;">
+      <div class="hero-cta-sticky">
+        <div class="hero-text-stack">
+          <p class="heading-5">Introducing the</p>
+          <h1 class="h1-cta">KEYCRAFT</h1>
+          <p class="hero-sub">
+            Precision 75% mechanical keyboard finder &amp; Virtual Control switch configurator
+          </p>
+        </div>
+
+        <!-- Central Identity Element: Keychron Q1 Pro 75% Hardware Unit -->
+        <div class="q1-stage" aria-label="Keychron Q1 Pro 75% mechanical keyboard schematic and live telemetry">
+          <div class="q1-chassis glass-frame">
+            <div class="q1-top-bezel">
+              <span class="bezel-tag">CHASSIS // CNC-6063 ALUMINUM</span>
+              <span class="bezel-tag">LAYOUT // 75% + ROTARY ENCODER</span>
+            </div>
+
+            <div class="q1-plate">
+              <!-- Keychron Q1 Pro 75% SVG Top-Down / Angled Vector Hardware -->
+              <svg class="q1-svg" viewBox="0 0 640 250" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Keychron Q1 Pro 75% layout with rotary knob">
+                <!-- Outer CNC housing -->
+                <rect x="8" y="8" width="624" height="234" rx="6" class="q1-body-shell"/>
+                <rect x="16" y="16" width="608" height="218" rx="3" class="q1-inner-well"/>
+
+                <!-- Row 0: Function Row + Rotary Encoder Knob (top-right signature of Q1 Pro) -->
+                <rect x="26" y="26" width="32" height="28" rx="2" class="keycap keycap-accent"/>
+                <rect x="66" y="26" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="100" y="26" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="134" y="26" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="168" y="26" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="208" y="26" width="30" height="28" rx="2" class="keycap keycap-light"/>
+                <rect x="242" y="26" width="30" height="28" rx="2" class="keycap keycap-light"/>
+                <rect x="276" y="26" width="30" height="28" rx="2" class="keycap keycap-light"/>
+                <rect x="310" y="26" width="30" height="28" rx="2" class="keycap keycap-light"/>
+                <rect x="350" y="26" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="384" y="26" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="418" y="26" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="452" y="26" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="492" y="26" width="32" height="28" rx="2" class="keycap"/>
+                <!-- Rotary Knob Housing & Knurled Encoder -->
+                <circle cx="578" cy="40" r="18" class="knob-well"/>
+                <circle cx="578" cy="40" r="13" class="knob-cap"/>
+                <line x1="578" y1="29" x2="578" y2="35" class="knob-indicator"/>
+
+                <!-- Row 1: Number Row + Del -->
+                <rect x="26" y="64" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="60" y="64" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="94" y="64" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="128" y="64" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="162" y="64" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="196" y="64" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="230" y="64" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="264" y="64" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="298" y="64" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="332" y="64" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="366" y="64" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="400" y="64" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="434" y="64" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="468" y="64" width="66" height="28" rx="2" class="keycap keycap-light"/>
+                <rect x="562" y="64" width="34" height="28" rx="2" class="keycap"/>
+
+                <!-- Row 2: Tab + QWERTY + PgUp -->
+                <rect x="26" y="96" width="46" height="28" rx="2" class="keycap keycap-light"/>
+                <rect x="76" y="96" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="110" y="96" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="144" y="96" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="178" y="96" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="212" y="96" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="246" y="96" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="280" y="96" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="314" y="96" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="348" y="96" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="382" y="96" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="416" y="96" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="450" y="96" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="484" y="96" width="50" height="28" rx="2" class="keycap"/>
+                <rect x="562" y="96" width="34" height="28" rx="2" class="keycap"/>
+
+                <!-- Row 3: Caps + ASDF + Enter + PgDn -->
+                <rect x="26" y="128" width="56" height="28" rx="2" class="keycap keycap-light"/>
+                <rect x="86" y="128" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="120" y="128" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="154" y="128" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="188" y="128" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="222" y="128" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="256" y="128" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="290" y="128" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="324" y="128" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="358" y="128" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="392" y="128" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="426" y="128" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="460" y="128" width="74" height="28" rx="2" class="keycap keycap-accent"/>
+                <rect x="562" y="128" width="34" height="28" rx="2" class="keycap"/>
+
+                <!-- Row 4: Shift + ZXCV + Up Arrow + End -->
+                <rect x="26" y="160" width="72" height="28" rx="2" class="keycap keycap-light"/>
+                <rect x="102" y="160" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="136" y="160" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="170" y="160" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="204" y="160" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="238" y="160" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="272" y="160" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="306" y="160" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="340" y="160" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="374" y="160" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="408" y="160" width="30" height="28" rx="2" class="keycap"/>
+                <rect x="442" y="160" width="58" height="28" rx="2" class="keycap keycap-light"/>
+                <rect x="520" y="164" width="32" height="28" rx="2" class="keycap keycap-accent"/>
+                <rect x="562" y="160" width="34" height="28" rx="2" class="keycap"/>
+
+                <!-- Row 5: Bottom Modifiers + Spacebar + Offset Arrows -->
+                <rect x="26" y="192" width="38" height="28" rx="2" class="keycap keycap-light"/>
+                <rect x="68" y="192" width="38" height="28" rx="2" class="keycap keycap-light"/>
+                <rect x="110" y="192" width="38" height="28" rx="2" class="keycap keycap-light"/>
+                <rect x="152" y="192" width="208" height="28" rx="2" class="keycap keycap-space"/>
+                <rect x="364" y="192" width="34" height="28" rx="2" class="keycap keycap-light"/>
+                <rect x="402" y="192" width="34" height="28" rx="2" class="keycap keycap-light"/>
+                <rect x="484" y="196" width="32" height="28" rx="2" class="keycap keycap-accent"/>
+                <rect x="520" y="196" width="32" height="28" rx="2" class="keycap keycap-accent"/>
+                <rect x="556" y="196" width="32" height="28" rx="2" class="keycap keycap-accent"/>
+              </svg>
+            </div>
+
+            <!-- Integrated Front Telemetry Panel (Inspired by CL1 Readout Screen + FUI) -->
+            <div class="q1-display">
+              <div class="q1-metrics">
+                <div class="q1-metric">
+                  <strong id="q1-telemetry-count">00</strong>
+                  <span>BUILDS</span>
+                </div>
+                <div class="q1-metric">
+                  <strong id="q1-telemetry-actuation">2.0</strong>
+                  <span>MM // ACT</span>
+                </div>
+                <div class="q1-metric">
+                  <strong id="q1-telemetry-mode">READY</strong>
+                  <span>BUS // STATE</span>
+                </div>
+              </div>
+              <div class="q1-badge-foot">
+                <span class="port-dots" aria-hidden="true"><i></i><i></i></span>
+                <span>Q1 PRO</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="scroll-hint" aria-hidden="true">SCROLL TO CALIBRATE &amp; ENTER WORKBENCH ↓</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: Switch Architecture Strip -->
+    <section id="matrix" class="architecture-section" data-section="matrix" data-reveal aria-labelledby="matrix-heading">
+      <div class="section-intro">
+        <div class="fui-kicker">
+          <span class="kicker-code">SYS.02</span>
+          <span>SWITCH TELEMETRY PROFILES</span>
+        </div>
+        <h2 id="matrix-heading">Calibrate Switch Architecture</h2>
+        <p>
+          Select a reference switch profile to pre-load its specification into the Virtual Control workbench below.
+        </p>
+      </div>
+
+      <div class="matrix-grid">
+        <article class="matrix-card glass-frame">
+          <div class="matrix-meta">
+            <span>PROFILE // 01</span>
+            <span class="spec-badge">45G–55G</span>
+          </div>
+          <h3>Linear Precision</h3>
+          <p>Smooth uninterrupted travel tuned for low-friction cadence and deep thock acoustic dampening.</p>
+          <button type="button" class="btn btn-edit matrix-trigger" onclick="selectPresetAndScroll('Gateron Oil King (Linear)')">
+            Load Oil King Linear
+          </button>
+        </article>
+
+        <article class="matrix-card glass-frame">
+          <div class="matrix-meta">
+            <span>PROFILE // 02</span>
+            <span class="spec-badge">62G–68G</span>
+          </div>
+          <h3>Tactile Feedback</h3>
+          <p>Crisp top-of-stroke tactile event engineered for deliberate typing precision and physical feedback.</p>
+          <button type="button" class="btn btn-edit matrix-trigger" onclick="selectPresetAndScroll('Boba U4T (Tactile)')">
+            Load Boba U4T Tactile
+          </button>
+        </article>
+
+        <article class="matrix-card glass-frame">
+          <div class="matrix-meta">
+            <span>PROFILE // 03</span>
+            <span class="spec-badge">HE // 0.1MM</span>
+          </div>
+          <h3>Hall Effect &amp; Clicky</h3>
+          <p>Magnetic continuous actuation or sharp click-bar snap for ultra-responsive rapid trigger control.</p>
+          <button type="button" class="btn btn-edit matrix-trigger" onclick="selectPresetAndScroll('Wooting Lekker L60 (Hall Effect)')">
+            Load Lekker Hall Effect
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 03: Virtual Control CRUD Workbench -->
+    <main id="workbench" class="workbench-section" data-section="workbench" data-reveal>
+      <div class="section-intro workbench-intro">
+        <div class="fui-kicker">
+          <span class="kicker-code">SYS.03</span>
+          <span>VIRTUAL CONTROL WORKBENCH</span>
+        </div>
+        <h2>Build Registration &amp; Live Registry</h2>
+      </div>
+
+      <div class="workspace-grid">
+        <section class="panel builder-panel glass-frame" aria-labelledby="builder-heading">
+          <div class="panel-header">
+            <div>
+              <span class="panel-code">MODULE 01 // INPUT</span>
+              <h3 id="builder-heading">Build &amp; Add Keyboard</h3>
+            </div>
+            <span class="panel-tag">CREATE</span>
+          </div>
+
+          <p class="panel-subtitle">
+            Register a keyboard model and assign or customize its switch specification.
+          </p>
+
+          <form id="add-keyboard-form" class="builder-form" onsubmit="event.preventDefault(); addItem();" novalidate>
+            <div class="field">
+              <label for="title-input">
+                <span class="label-index">01</span>
+                <span>Keyboard Model / Build Name</span>
+              </label>
+              <input
+                type="text"
+                id="title-input"
+                name="title"
+                placeholder="e.g. Keychron Q1 Pro, Mode Envoy 65%"
+                maxlength="120"
+                required
+              >
+            </div>
+
+            <div class="field">
+              <label for="switch-input">
+                <span class="label-index">02</span>
+                <span>Switch &amp; Build Customization</span>
+              </label>
+              <input
+                type="text"
+                id="switch-input"
+                name="switch_type"
+                list="switch-presets"
+                placeholder="e.g. Gateron Oil King (Linear)"
+                maxlength="120"
+                required
+              >
+              <datalist id="switch-presets">
+                <option value="Gateron Oil King (Linear)">
+                <option value="Cherry MX Red (Linear)">
+                <option value="Boba U4T (Tactile)">
+                <option value="Holy Panda (Tactile)">
+                <option value="Kailh Box Jade (Clicky)">
+                <option value="Wooting Lekker L60 (Hall Effect)">
+                <option value="Topre 45g (Electro-Capacitive)">
+              </datalist>
+            </div>
+
+            <div class="preset-group">
+              <span class="preset-label">QUICK SWITCH PRESETS // CLICK TO INJECT</span>
+              <div class="preset-chips">
+                <button type="button" class="preset-chip" onclick="applySwitchPreset('Gateron Oil King (Linear)')">Oil King Linear</button>
+                <button type="button" class="preset-chip" onclick="applySwitchPreset('Boba U4T (Tactile)')">Boba U4T Tactile</button>
+                <button type="button" class="preset-chip" onclick="applySwitchPreset('Kailh Box Jade (Clicky)')">Box Jade Clicky</button>
+                <button type="button" class="preset-chip" onclick="applySwitchPreset('Wooting Lekker L60 (Hall Effect)')">Lekker Hall Effect</button>
+              </div>
+            </div>
+
+            <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+
+            <button type="submit" id="add-btn" class="btn btn-primary">
+              + Commit Build to Studio
+            </button>
+          </form>
+        </section>
+
+        <section class="panel catalog-panel glass-frame" aria-labelledby="catalog-heading">
+          <div class="panel-header">
+            <div>
+              <span class="panel-code">MODULE 02 // REGISTRY</span>
+              <h3 id="catalog-heading">Keyboard Finder &amp; Builds</h3>
+            </div>
+            <span id="item-count" class="count-badge">0 keyboards</span>
+          </div>
+
+          <div class="search-bar">
+            <label for="search-input">
+              <span class="label-index">QUERY</span>
+              <span>Find a keyboard or switch</span>
+            </label>
+            <input
+              type="search"
+              id="search-input"
+              placeholder="Filter by board name or switch (e.g. Linear, Keychron, Tactile)..."
+              oninput="filterItems()"
+            >
+          </div>
+
+          <ul id="item-list" class="keyboard-list" aria-live="polite"></ul>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer glass-frame">
+      <div class="footer-left">
+        <span class="kicker-code">KEYCRAFT STUDIO</span>
+        <p>Keychron Q1 Pro Identity &amp; Virtual Control CRUD Terminal</p>
+      </div>
+      <div class="footer-right">
+        <span>NETLIFY FUNCTIONS</span>
+        <span>POSTGRES // SWITCH_TYPE</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
