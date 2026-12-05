@@ -1,5 +1,18 @@
- <!DOCTYPE html>
+<!--
+  KeyCraft Studio 
+ 
+-->
+<!DOCTYPE html>
     <html lang="en">
+    <!--
+      Document Head: Declares UTF-8 character encoding, responsive viewport scaling for mobile/desktop
+      breakpoints, page title, and the linked external stylesheet (styles.css) so structure stays
+      separated from presentation.
+      Refs: Castro & Hyslop (7th Ed.) Ch. 3 "Basic HTML Structure" & Ch. 8 "Working with Style Sheets"
+            (https://github.com/qcgm1978/html5-css3/blob/master/HTML5%20and%20CSS3%20Seventh%20Edition%20Visual%20QuickStart%20Guide.Dec.2011.pdf);
+            CSI Web App Development/CISW-128/CISW-128/Week12/Homework/index.html;
+            W3Schools Semantic Elements (https://www.w3schools.com/html/html5_semantic_elements.asp).
+    -->
     <head>
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +20,15 @@
       <link rel="stylesheet" href="styles.css">
     </head>
     <body>
+      <!-- Centered max-width container matching layout wrapper pattern from CSI HTML & CSS Coding/a7/index.html -->
       <div class="page-shell">
+        <!--
+          Semantic Header: Groups the decorative ESC keycap badge (hidden from screen readers via
+          aria-hidden="true"), application heading, and concise workbench overview.
+          Refs: Castro & Hyslop (7th Ed.) Ch. 3 "Basic HTML Structure" (<header>);
+                CSI HTML & CSS Coding/a7/index.html;
+                W3Schools Semantic Elements (https://www.w3schools.com/html/html5_semantic_elements.asp).
+        -->
         <header class="site-header">
           <div class="brand-row">
             <span class="keycap-badge" aria-hidden="true">ESC</span>
@@ -22,6 +43,13 @@
           </p>
         </header>
 
+        <!--
+          Scrolling SVG Keyboard Showcase: Tall outer track (#hero-scroll) initializes CSS custom
+          properties (--hero-progress, --hero-rot-x, --hero-rot-y) updated on scroll by initHeroScroll()
+          in app.js to tilt and rotate the sticky 3D keyboard stage smoothly.
+          Refs: W3Schools CSS 3D Transforms (https://www.w3schools.com/css/css3_3dtransforms.asp) &
+                CSS Variables (https://www.w3schools.com/css/css3_variables.asp).
+        -->
         <!-- Scrolling SVG Keyboard Showcase -->
          <section id="hero-scroll" class="hero-scroll" aria-label="Interactive Keychron Q1 Pro
             keyboard preview" style="--hero-progress: 0; --hero-rot-x: 0deg; --hero-rot-y: 0deg;">
@@ -33,6 +61,12 @@
                   <span class="bezel-tag">LAYOUT // 75% + ROTARY ENCODER</span>
                 </div>
 
+                <!--
+                  Scalable Vector Graphics Plate: Inline <svg> draws crisp vector geometry for every
+                  keycap row and the rotary knob regardless of zoom or screen DPI, with role="img" and
+                  aria-label for assistive technology.
+                  Ref: W3Schools HTML5 SVG (https://www.w3schools.com/html/html5_svg.asp).
+                -->
                 <div class="q1-plate">
                   <svg class="q1-svg" viewBox="0 0 640 250" fill="none"
                   xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Keychron Q1 Pro 75%
@@ -159,6 +193,7 @@
                   </svg>
                 </div>
 
+                <!-- Live telemetry readouts targeted by updateTelemetry() in app.js via IDs -->
                 <div class="q1-display">
                   <div class="q1-metrics">
                     <div class="q1-metric">
@@ -185,6 +220,14 @@
           </div>
         </section>
 
+        <!--
+          Primary Studio Workspace (<main>): Two-column CSS Grid pairing the Create form panel
+          (left) with the Search/Catalog CRUD list panel (right). Uses aria-labelledby so each
+          <section> inherits its heading's accessible name.
+          Refs: Castro & Hyslop (7th Ed.) Ch. 3 "Basic HTML Structure";
+                CSI Web App Development/CISW-128/CISW-128/Week12/Homework/index.html;
+                W3Schools HTML5 Semantic Elements (https://www.w3schools.com/html/html5_semantic_elements.asp).
+        -->
         <main class="workspace-grid">
           <section class="panel builder-panel" aria-labelledby="builder-heading">
             <div class="panel-header">
@@ -195,9 +238,17 @@
               Enter a keyboard model and pick or type your custom switch configuration.
             </p>
 
+           <!--
+             Builder Form: onsubmit intercepts native form submission via event.preventDefault() before
+             invoking addItem(), while novalidate lets addItem() display styled #form-message errors
+             consistently rather than relying on browser popups.
+             Refs: CSI Web App Development/CISW-128/CISW-128/Week12/LastName12LAB/script.js &
+                   Week13/LastNameLab13/script.js (novalidate + custom validation feedback);
+                   Castro & Hyslop (7th Ed.) Ch. 16 "Forms".
+           -->
            <form id="add-keyboard-form" class="builder-form" onsubmit="event.preventDefault(); addItem();"
                 novalidate>
-
+              <!-- Primary field: Keyboard model/build name bound with explicit <label for="title-input"> -->
               <div class="field">
                 <label for="title-input">Keyboard Model / Build Name</label>
                 <input
@@ -210,6 +261,13 @@
                 >
               </div>
 
+              <!--
+                Second database column (switch_type): Links #switch-input to HTML5 <datalist>
+                presets so users can pick known switch families or enter free-form specs. Also reused
+                by inline edit inputs rendered in app.js.
+                Refs: Castro & Hyslop (7th Ed.) Ch. 16 "Forms" (<datalist>);
+                      W3Schools HTML <datalist> Tag (https://www.w3schools.com/tags/tag_datalist.asp).
+              -->
               <div class="field">
                 <label for="switch-input">Switch &amp; Build Customization</label>
                 <input
@@ -233,6 +291,7 @@
 
                  </div>
 
+                  <!-- Quick-fill chip buttons: type="button" prevents accidental form submission on click -->
                   <div class="preset-group">
                     <span class="preset-label">Quick switch presets:</span>
                     <div class="preset-chips">
@@ -245,6 +304,8 @@
                   </div>
              
 
+              <!-- Accessible status/error region: role="status" and aria-live="polite" announce updates -->
+              <!-- Ref: CSI Web App Development/CISW-128/CISW-128/Week12/Homework/index.html & Week13/LastNameLab13/script.js -->
               <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
 
               <button type="submit" id="add-btn" class="btn btn-primary">
@@ -253,6 +314,12 @@
             </form>
           </section>
 
+          <!--
+            Catalog & Search Panel: Filters cached keyboards in memory via oninput="filterItems()"
+            and renders CRUD cards dynamically inside #item-list (aria-live="polite").
+            Ref: W3Schools HTML DOM (https://www.w3schools.com/js/js_htmldom.asp);
+                 CSI Web App Development/CISW-128/CISW-128/Week12/Homework/index.html.
+          -->
           <section class="panel catalog-panel" aria-labelledby="catalog-heading">
             <div class="panel-header">
               <h2 id="catalog-heading">Keyboard Finder &amp; Builds</h2>
@@ -274,11 +341,19 @@
           </section>
         </main>
 
+        <!-- Semantic Footer landmark closing the application layout -->
+        <!-- Ref: Castro & Hyslop (7th Ed.) Ch. 3 "Basic HTML Structure" (<footer>); CSI HTML & CSS Coding/a7/index.html -->
         <footer class="site-footer">
           <p>KeyCraft Studio &mdash; Custom Mechanical Keyboard Finder &amp; Configurator</p>
         </footer>
       </div>
 
+      <!--
+        External Script Placement: Loaded at the bottom of <body> so all HTML DOM IDs referenced by
+        initHeroScroll() and loadItems() are already parsed before app.js runs.
+        Refs: Castro & Hyslop (7th Ed.) Ch. 19 "Working with Scripts";
+              W3Schools HTML DOM (https://www.w3schools.com/js/js_htmldom.asp).
+      -->
       <script src="app.js"></script>
     </body>
     </html>

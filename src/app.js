@@ -1,8 +1,27 @@
-  // app.js runs in the browser and communicates with Netlify Functions via fetch().
+/**
+ * KeyCraft Studio
+ * Refs: Castro & Hyslop (7th Ed.) Ch. 19 "Working with Scripts"
+ *       (https://github.com/qcgm1978/html5-css3/blob/master/HTML5%20and%20CSS3%20Seventh%20Edition%20Visual%20QuickStart%20Guide.Dec.2011.pdf);
+ *       Eloquent JavaScript Ch. 7 (https://eloquentjavascript.net/07_robot.html).
+ */
+  
 
+    /**
+     * Module State:
+     * Separates the cached catalog array (allItems) from transient UI selection state (editingId)
+     * so filtering or toggling inline edit mode never corrupts or duplicates stored item data.
+     * Refs: Eloquent JavaScript Ch. 7 (https://eloquentjavascript.net/07_robot.html — explicit state model);
+     *       CSI Web App Development/CISW-128/CISW-128/Week10/HW/scripts.js & Week11/LastNameWeek11HW/script.js.
+     */
     let allItems = [];
     let editingId = null;
 
+    /**
+     * Escapes HTML meta-characters before interpolating user-entered fields into template literals
+     * used with innerHTML, preventing broken markup or Cross-Site Scripting (XSS).
+     * Refs: CSI Web App Development/CISW-128/CISW-128/Week9/HW/week9.js (single-purpose helpers);
+     *       W3Schools HTML DOM (https://www.w3schools.com/js/js_htmldom.asp).
+     */
     function escapeHtml(value) {
       return String(value ?? "")
         .replaceAll("&", "&amp;")
@@ -12,6 +31,13 @@
         .replaceAll("'", "&#39;");
     }
 
+    /**
+     * Updates the Q1 Pro OLED-style telemetry metrics via textContent whenever CRUD state,
+     * active search filtering, or preset actuation changes occur. Uses null checks so missing DOM
+     * nodes never throw runtime errors.
+     * Refs: CSI Web App Development/CISW-128/CISW-128/Week10/HW/scripts.js & Week12/LastName12LAB/script.js;
+     *       W3Schools HTML DOM (https://www.w3schools.com/js/js_htmldom.asp).
+     */
     function updateTelemetry(modeText, actuationText) {
       const padded = String(allItems.length).padStart(2, "0");
 
@@ -30,6 +56,12 @@
       }
     }
 
+    /**
+     * Writes validation and status messages into #form-message (which uses role="status" and
+     * aria-live="polite" in index.html) and swaps status modifier classes consistently.
+     * Refs: CSI Web App Development/CISW-128/CISW-128/Week13/LastNameLab13/script.js (#form-message);
+     *       W3Schools HTML DOM (https://www.w3schools.com/js/js_htmldom.asp).
+     */
     function showFormMessage(text, type = "") {
       const messageEl = document.getElementById("form-message");
       if (!messageEl) {
@@ -39,6 +71,13 @@
       messageEl.className = type ? `form-message ${type}` : "form-message";
     }
 
+    /**
+     * Applies a clicked switch preset chip to either the currently open inline-edit input (if
+     * editingId !== null) or the main creation switch input, focuses it, and previews actuation mm.
+     * Refs: CSI Web App Development/Midterm-HTMLCSSJS Practical/PartC.js (threshold/branch ordering);
+     *       CSI Web App Development/CISW-128/CISW-128/Week9/HW/week9.js (reusable helper calls);
+     *       W3Schools HTML DOM (https://www.w3schools.com/js/js_htmldom.asp).
+     */
     function applySwitchPreset(presetValue) {
       const lower = String(presetValue).toLowerCase();
       const actuation = lower.includes("hall effect") ? "0.1" : lower.includes("clicky") ? "1.8" : "2.0";
@@ -61,6 +100,13 @@
       updateTelemetry(null, actuation);
     }
 
+    /**
+     * Computes a filtered view over allItems by trimmed, case-insensitive substring matching on
+     * both title and switch_type without mutating the source array allItems.
+     * Refs: Eloquent JavaScript Ch. 7 (https://eloquentjavascript.net/07_robot.html — deriving new
+     *       state arrays rather than mutating existing collections);
+     *       CSI Web App Development/CISW-128/CISW-128/Week7/Homework/scripts.js (trim/toLowerCase).
+     */
     function getFilteredItems() {
       const searchInput = document.getElementById("search-input");
       const query = searchInput ? searchInput.value.trim().toLowerCase() : "";
@@ -76,6 +122,13 @@
       });
     }
 
+    /**
+     * Declaratively re-renders the count badge, telemetry state, empty-state placeholders, and
+     * keyboard list cards (switching the matching item card into an inline edit form when editingId === item.id).
+     * Refs: Eloquent JavaScript Ch. 7 (https://eloquentjavascript.net/07_robot.html — pure array map projection);
+     *       CSI Web App Development/CISW-128/CISW-128/Week11/LastNameWeek11HW/script.js (dynamic list DOM);
+     *       W3Schools HTML DOM (https://www.w3schools.com/js/js_htmldom.asp).
+     */
     function renderItems() {
       const list = document.getElementById("item-list");
       const countBadge = document.getElementById("item-count");
@@ -174,6 +227,12 @@
         .join("");
     }
 
+    /**
+     * READ Operation: Fetches all persisted keyboards from /api/get-items using async/await,
+     * replaces allItems with the parsed JSON array, and triggers renderItems().
+     * Refs: W3Schools JS Fetch API (https://www.w3schools.com/js/js_api_fetch.asp) &
+     *       JS Async/Await (https://www.w3schools.com/js/js_async.asp).
+     */
     // READ: get all keyboards from the database and display them
     async function loadItems() {
       try {
@@ -192,10 +251,18 @@
       }
     }
 
+    // Invoked by oninput="filterItems()" in index.html to re-project the visible card list live.
     function filterItems() {
       renderItems();
     }
 
+    /**
+     * CREATE Operation: Trims and validates both fields before POSTing JSON to /api/add-item,
+     * then clears inputs and reloads authoritative server state.
+     * Refs: CSI Web App Development/CISW-128/CISW-128/Week13/LastNameLab13/script.js (trim validation);
+     *       W3Schools JS Fetch API (https://www.w3schools.com/js/js_api_fetch.asp) &
+     *       JSON.stringify() (https://www.w3schools.com/js/js_json_stringify.asp).
+     */
     // CREATE: validate both inputs and insert into database
     async function addItem() {
       const titleInput = document.getElementById("title-input");
@@ -239,6 +306,14 @@
       }
     }
 
+    /**
+     * UPDATE State Transitions (editItem / cancelEdit / saveEdit):
+     * Entering edit mode sets editingId and moves focus to the inline title input; saveEdit trims
+     * both fields, posts JSON to /api/update-item, resets editingId, and reloads synced rows.
+     * Refs: W3Schools JS Fetch API (https://www.w3schools.com/js/js_api_fetch.asp) &
+     *       JS Async/Await (https://www.w3schools.com/js/js_async.asp);
+     *       CSI Web App Development/CISW-128/CISW-128/Week13/LastNameLab13/script.js.
+     */
     // UPDATE: open inline editor for an existing keyboard
     function editItem(id) {
       editingId = id;
@@ -302,6 +377,12 @@
       }
     }
 
+    /**
+     * DELETE Operation: Confirms destructive removal before POSTing the record id to
+     * /api/delete-item, clearing editingId if the deleted card was open, and reloading items.
+     * Refs: W3Schools JS Fetch API (https://www.w3schools.com/js/js_api_fetch.asp) &
+     *       JSON.stringify() (https://www.w3schools.com/js/js_json_stringify.asp).
+     */
     // DELETE: remove a keyboard record
     async function deleteItem(id) {
       if (!confirm("Are you sure you want to delete this keyboard build?")) {
@@ -335,6 +416,17 @@
       }
     }
 
+    /**
+     * Scroll-Driven 3D Keychron Q1 Pro Animation Controller:
+     * Computes normalized scroll progress inside #hero-scroll, interpolates currentProgress toward
+     * targetProgress via requestAnimationFrame for damped motion, and maps it to two transform
+     * phases (--hero-rot-x pitch 0->44deg, then --hero-rot-y yaw 0->360deg) while honoring
+     * prefers-reduced-motion media queries and passive scroll/resize listeners.
+     * Refs: W3Schools CSS 3D Transforms (https://www.w3schools.com/css/css3_3dtransforms.asp),
+     *       CSS Variables (https://www.w3schools.com/css/css3_variables.asp), &
+     *       HTML DOM (https://www.w3schools.com/js/js_htmldom.asp);
+     *       CSI Web App Development/CISW-128/CISW-128/Week10/HW/scripts.js.
+     */
     // Smooth scroll-driven 3D rotation for the SVG Keychron Q1 Pro keyboard
     function initHeroScroll() {
       const heroScroll = document.getElementById("hero-scroll");
@@ -432,5 +524,12 @@
       window.addEventListener("resize", onScroll, { passive: true });
     }
 
+    /**
+     * Startup Initialization:
+     * Executes immediately after HTML parsing finishes (thanks to bottom-of-body script placement)
+     * to bind 3D scroll listeners and trigger initial database load.
+     * Refs: Castro & Hyslop (7th Ed.) Ch. 19 "Working with Scripts";
+     *       CSI Web App Development/CISW-128/CISW-128/Week11/LastNameWeek11HW/script.js.
+     */
     initHeroScroll();
     loadItems();

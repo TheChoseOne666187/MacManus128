@@ -13,8 +13,6 @@
   - **Delete:** Remove saved keyboard records from the database with confirmation.
   - **Validation:** Rejects empty keyboard names or switch customizations on both the frontend and backend.
   - **Interactive Showcase:** Scroll-driven 3D rotation on the Keychron Q1 Pro SVG keyboard (`44deg` horizontal tilt + continuous `360deg` spin, respecting `prefers-reduced-motion`).
-- **Netlify URL:** *Pending initial Netlify deployment — paste your live Netlify URL here immediately after deploying.*
-- **Known Issues:** None known. Local and deployed databases are separate, and as noted in the starter specification, there is no user authentication so anyone with access to the public URL can modify records.
 
 ---
 
